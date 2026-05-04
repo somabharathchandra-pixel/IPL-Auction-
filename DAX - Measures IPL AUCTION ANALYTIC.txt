@@ -1,0 +1,30 @@
+DAX - Measures IPL AUCTION ANALYTICS
+ Total Teams
+    Total Teams = DISTINCTCOUNT('ipl ipl_data'[Franchise])
+2.  Total Auctions 
+    Total_auctions = DISTINCTCOUNT('ipl ipl_data'[Year])
+3.  Total players
+    Total_players = ([overseas_count]+[indiancount])
+4.  Total amount in cr
+    Amount_cr = 'ipl ipl_data'[amount]/10000000.
+5.  Average Bid Price
+    Avg Bid Cr = AVERAGE('ipl ipl_data'[Amount_cr])
+6.  Total Indian Count
+    indiancount = 
+    CALCULATE(
+    COUNT('ipl ipl_data'[player_name]),
+    'ipl ipl_data'[Player_Origin] = "Indian")
+7.  Over seas Count 
+    indiancount = 
+    CALCULATE(
+    COUNT('ipl ipl_data'[player_name]),
+    'ipl ipl_data'[Player_Origin] = "overseas")
+8.  Over seas Percentage
+    overseas_percentage = DIVIDE([overseas_count],[Total_auctions],0)*100
+9.  Most_expensive player 
+    Max_Bid = max('ipl ipl_data'[Amount_cr])
+10. Total Amount
+    Total Amount Spend = SUM('ipl ipl_data'[Amount_cr])
+11.
+
+
